@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Just For You Dakar · Commande à table</title>
+<meta name="claude:search" content="Démo de page de commande pour Just For You Dakar, restaurant cabaret et bar lounge. Le client scanne le QR de sa place, commande plats et cocktails, offre un verre à une autre table, envoie une dédicace, partage l'addition, paie par Wave ou Orange Money et la commande part sur WhatsApp. Design noir, rouge velours et or, français et anglais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0708;--card:#161012;--card2:#1d1013;--line:#35191e;--red:#a3182f;--red2:#c9283f;--gold:#d4af5a;--gold2:#ecd08a;--txt:#f1e8d8;--mut:#a29686}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:15px/1.5 Inter,system-ui,sans-serif;padding-bottom:90px}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+.wrap{max-width:600px;margin:0 auto;padding:0 18px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+select,input,textarea{width:100%;background:#0b0708;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px;font:inherit}
+select:focus,input:focus,textarea:focus{outline:0;border-color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<style>
+.lang{position:absolute;top:14px;right:14px;display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;font-size:12px}
+.lang button{padding:5px 12px;color:var(--mut)}.lang button.on{background:var(--gold);color:#111;font-weight:600}
+.hero{position:relative;padding:50px 0 24px;text-align:center;background:radial-gradient(ellipse at 50% -10%,#4a0f1b 0%,var(--bg) 72%)}
+.logo{line-height:1}
+.logo small{display:block;letter-spacing:.4em;font-size:10px;color:var(--gold);padding-left:.4em}
+.logo b{display:block;font-family:'Playfair Display',serif;font-size:40px;font-weight:800;color:var(--gold2);letter-spacing:1px;margin:8px 0 6px}
+.logo b i{color:var(--red2);font-weight:500;font-size:30px;margin:0 4px}
+.rp{font-size:10px;letter-spacing:.04em;color:#e0a15a;border:1px dashed #6b4a22;border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap;font-weight:500;font-family:Inter}
+.tagl{letter-spacing:.28em;font-size:11px;color:var(--gold);margin:22px 0 6px}
+.hero h1{font-size:30px;font-weight:600;color:var(--txt)}
+.hero p{color:var(--mut);font-size:14px;margin-top:6px}
+.chip{display:inline-flex;gap:8px;align-items:center;margin-top:18px;border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:8px 18px;font-size:13px;background:rgba(212,175,90,.06)}
+.chip.warn{border-color:var(--red2);color:#ffb3bf;background:rgba(201,40,63,.1)}
+.banner{border-radius:14px;padding:14px 16px;margin:14px 0 0;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.banner.live{background:linear-gradient(135deg,#3a0c16,#170d10);border:1px solid var(--red)}
+.banner.hh{background:linear-gradient(135deg,#3a2c0c,#170d10);border:1px solid var(--gold)}
+.banner b{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold2);font-weight:600}
+.banner span{font-size:12.5px;color:var(--mut);display:block}
+.banner .cd{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold2);white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px;text-align:left;display:flex;flex-direction:column;gap:5px;min-height:108px;transition:.2s}
+.tile:active{transform:scale(.97);border-color:var(--gold)}
+.tile .ic{font-size:22px}
+.tile strong{font-family:'Playfair Display',serif;font-size:16.5px;color:var(--gold2);font-weight:600;line-height:1.2}
+.tile span{display:block;font-size:12px;color:var(--mut);line-height:1.35}
+.tile.big{grid-column:1/-1;background:linear-gradient(135deg,#4a0f1b,#170d10);border-color:var(--red2);flex-direction:row;align-items:center;justify-content:space-between;min-height:84px}
+.tile.big strong{font-size:20px}
+.sec{margin:34px 0 0}
+.sec h2{font-size:25px;color:var(--gold2);font-weight:600}
+.sec .sub{color:var(--mut);font-size:13px;margin:3px 0 14px}
+.orn{color:var(--gold);letter-spacing:.5em;font-size:10px;text-align:center;margin:14px 0}
+.conc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.conc .dt{display:flex;gap:14px;align-items:center}
+.conc .day{min-width:56px;text-align:center;border:1px solid var(--gold);border-radius:10px;padding:6px 0;color:var(--gold2);line-height:1.1}
+.conc .day b{display:block;font-family:'Playfair Display',serif;font-size:22px}
+.conc .day small{font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.conc h3{font-size:19px;font-weight:600;color:var(--txt)}
+.conc p{font-size:12.5px;color:var(--mut)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:8px 14px;font-size:13px}
+.btn.fill{background:var(--gold);color:#111;font-weight:600}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+</style>
+<style>
+.fil{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.fil button{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13px;color:var(--mut)}
+.fil button.on{border-color:var(--gold);color:var(--gold2);background:rgba(212,175,90,.1)}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(11,7,8,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 18px;margin:0 -18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar,.fil::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;padding:8px 14px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--mut)}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.cat{padding-top:26px;scroll-margin-top:58px}
+.cat h3{font-size:24px;color:var(--gold2);font-weight:600}
+.cat .note{font-size:12px;color:var(--mut);margin:2px 0 4px}
+.it{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.it .l{flex:1}.it b{font-weight:600}
+.it p{font-size:12.5px;color:var(--mut);margin-top:3px}
+.it .pr{font-size:13px;margin-top:5px;color:var(--gold2);font-weight:500}
+.it .pr s{color:var(--mut);margin-right:6px;font-weight:400}
+.it .hhb{background:var(--red);color:#fff;font-size:10px;border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:600}
+.add{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);font-size:22px;line-height:1;flex:none;display:grid;place-items:center}
+.add:active{background:var(--gold);color:#111}
+.form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:16px 0 7px}
+.est{background:linear-gradient(135deg,#3a0c16,#170d10);border:1px solid var(--red2);border-radius:14px;padding:16px;margin-top:16px;text-align:center}
+.est b{font-family:'Playfair Display',serif;font-size:28px;color:var(--gold2);display:block}
+.est small{color:var(--mut);font-size:12px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px}
+.info div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.info div:last-child{border:0}.info span{color:var(--mut)}
+.demo{margin:34px 0 10px;border:1px dashed #6b4a22;border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--mut)}
+.demo label{display:flex;gap:10px;align-items:center;margin-top:8px;color:var(--txt)}
+.demo input{width:18px;height:18px;accent-color:#d4af5a}
+</style>
+<style>
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0b0708 35%);display:none}
+#bar button{width:100%;max-width:600px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;background:var(--gold);color:#111;font-weight:600;padding:15px 20px;border-radius:14px;box-shadow:0 8px 30px rgba(212,175,90,.25)}
+.badge{background:#111;color:var(--gold2);border-radius:99px;padding:2px 10px;font-size:13px;margin-right:10px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:#130c0e;border-top:1px solid var(--gold);border-radius:20px 20px 0 0;width:100%;max-width:600px;max-height:93vh;overflow:auto;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+.sheet h3{font-size:22px;color:var(--gold2);font-weight:600;margin-bottom:4px}
+.sheet .x{float:right;color:var(--mut);font-size:24px}
+.sheet .help{color:var(--mut);font-size:13px}
+.lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:18px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px;color:var(--mut)}
+.opts button.on{border-color:var(--gold);color:#111;background:var(--gold);font-weight:600}
+.cta{width:100%;background:var(--gold);color:#111;font-weight:600;padding:15px;border-radius:12px;margin-top:20px;display:block;text-align:center}
+.cta.ghost{background:none;border:1px solid var(--gold);color:var(--gold2)}
+.ln{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ln .n{flex:1;font-size:14px}.ln small{display:block;color:var(--mut);font-size:12px}
+.q{display:flex;align-items:center;gap:10px}
+.q button{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;font-size:17px}
+.tot{display:flex;justify-content:space-between;font-size:18px;margin-top:16px}
+.tot b{color:var(--gold2);font-family:'Playfair Display',serif;font-size:22px}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay button{border:1px solid var(--line);border-radius:12px;padding:14px 8px;font-weight:600}
+.pay button.on{border-color:var(--gold);background:#2a1a0d;color:var(--gold2)}
+.paybox{background:#0b0708;border:1px dashed var(--gold);border-radius:12px;padding:16px;margin-top:12px;font-size:14px}
+.paybox .num{font-family:'Playfair Display',serif;font-size:26px;color:var(--gold2);letter-spacing:1px;margin:4px 0}
+.paybox ol{padding-left:18px;color:var(--mut);font-size:13px;margin-top:8px}
+.split{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:4px}
+.split .per{margin-top:8px;font-size:14px}.split .per b{color:var(--gold2)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:#d4af5a;flex:none}
+.cta.off{opacity:.35;pointer-events:none}
+.tblgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.tblgrid button{border:1px solid var(--line);border-radius:10px;padding:12px 0;font-size:15px}
+.tblgrid button:active{border-color:var(--gold);color:var(--gold2)}
+.done{text-align:center;padding:20px 4px}
+.done .ok{font-size:46px;color:var(--gold)}
+.review{background:linear-gradient(135deg,#3a0c16,#170d10);border:1px solid var(--red2);border-radius:12px;padding:14px;margin-top:18px;text-align:left;font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);background:var(--gold);color:#111;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;z-index:60;display:none;max-width:90%;text-align:center}
+#qrpage{display:none;padding:30px 0}
+#qrpage .qrs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+#qrpage .qc{background:#fff;color:#111;border-radius:12px;padding:14px;text-align:center;font-weight:600;font-size:13px}
+#qrpage .qc div{display:flex;justify-content:center;margin-bottom:6px}
+</style>
+<div id="bar"><button id="barBtn"><span><span class="badge" id="barQty">0</span><span id="barLbl"></span></span><span id="barTot"></span></button></div>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<div class="wrap" id="qrpage">
+  <h2 class="serif" style="color:var(--gold2)">QR codes des places</h2>
+  <p style="color:var(--mut);font-size:13px;margin-top:6px">Un QR par table (salle de spectacle, bar lounge, VIP). Chaque QR ouvre la page avec la place déjà remplie.</p>
+  <div class="qrs" id="qrs"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ============ CONFIG — à remplacer pour le client ============ */
+const R={
+  nom:'Just For You',
+  whatsapp:'221770000000',   // WhatsApp qui reçoit les commandes
+  wave:'77 000 00 00',       // numéro Wave du restaurant
+  om:'77 000 00 00',         // numéro Orange Money
+  avis:'https://www.google.com/maps/search/Just+For+You+Dakar',  // lien avis Google
+  adresse:'36, avenue Cheikh Anta Diop, Dakar',
+  dedicace:2000,             // prix d'une dédicace (à remplacer)
+  hh:{from:18,to:20,disc:0.2},// happy hour 18h-20h, -20 % sur cocktails
+  zones:{salle:[['Salle de spectacle','Show room'],15],lounge:[['Bar lounge','Lounge bar'],12],vip:[['Tables VIP','VIP tables'],6]}
+};
+/* [nom fr, nom en, prix, desc fr, desc en, tags(v=végé,e=épicé,s=sans alcool), flags(r=à remplacer,h=happy hour,a=accompagnement)] */
+const SIDES=[['Riz blanc','White rice'],['Frites','Fries'],['Alloco','Fried plantain'],['Attiéké','Attiéké'],['Légumes sautés','Sautéed vegetables']];
+const MENU=[
+{k:'ent',t:['Entrées','Starters'],i:[
+ ['Salade crevettes-avocat','Shrimp & avocado salad',5500,'Crevettes, avocat, mangue, vinaigrette citron','Shrimp, avocado, mango, lemon dressing','','r'],
+ ['Accras de morue','Cod fritters',3500,'Beignets de morue, sauce pimentée','Cod fritters, spicy sauce','e','r'],
+ ['Pastels au poisson','Fish pastels',3000,'Six pièces, sauce tomate','Six pieces, tomato sauce','','r']]},
+{k:'sn',t:['Plats sénégalais','Senegalese dishes'],i:[
+ ['Yassa au poulet','Chicken yassa',3500,'Poulet mariné, oignons, citron, riz blanc','Marinated chicken, onions, lemon, white rice','',''],
+ ['Thiéboudienne','Thieboudienne',4500,'Riz au poisson et légumes','Fish & vegetable rice','','r'],
+ ['Mafé de bœuf','Beef mafé',4500,'Bœuf mijoté, sauce arachide','Beef stew in peanut sauce','','r'],
+ ['Dibi d\'agneau','Grilled lamb dibi',6000,'Agneau grillé, oignons, moutarde, piment','Grilled lamb, onions, mustard, chili','e','ra'],
+ ['Capitaine grillé','Grilled Nile perch',8500,'Poisson entier grillé','Whole grilled fish','','ra']]},
+{k:'mo',t:['Plats du monde','World dishes'],i:[
+ ['Burger Just For You','Just For You burger',5500,'Bœuf, cheddar, oignons confits, frites','Beef, cheddar, caramelised onions, fries','','r'],
+ ['Pâtes aux crevettes','Shrimp pasta',6500,'Tagliatelles, crevettes, crème, ail','Tagliatelle, shrimp, cream, garlic','','r'],
+ ['Entrecôte grillée','Grilled ribeye',9500,'Sauce au poivre','Pepper sauce','','ra'],
+ ['Risotto aux champignons','Mushroom risotto',5500,'Parmesan, huile de truffe','Parmesan, truffle oil','v','r']]},
+{k:'de',t:['Desserts','Desserts'],i:[
+ ['Fondant au chocolat','Chocolate fondant',3500,'Cœur coulant, glace vanille','Molten centre, vanilla ice cream','v','r'],
+ ['Salade de fruits frais','Fresh fruit salad',2500,'Fruits de saison','Seasonal fruits','v','r'],
+ ['Thiakry','Thiakry',2000,'Dessert sénégalais au lait caillé','Senegalese curd & millet dessert','v','r']]},
+{k:'co',t:['Cocktails','Cocktails'],hh:1,i:[
+ ['Mojito','Mojito',4000,'Rhum, menthe, citron vert','Rum, mint, lime','','rh'],
+ ['Piña Colada','Piña Colada',4500,'Rhum, ananas, coco','Rum, pineapple, coconut','','rh'],
+ ['Margarita','Margarita',4500,'Tequila, triple sec, citron vert','Tequila, triple sec, lime','','rh'],
+ ['Cosmopolitan','Cosmopolitan',4500,'Vodka, cranberry, citron vert','Vodka, cranberry, lime','','rh'],
+ ['Long Island','Long Island',5500,'Le classique costaud','The strong classic','','rh'],
+ ['Baobab Sunrise','Baobab Sunrise',4500,'Rhum, bissap, orange, gingembre','Rum, hibiscus, orange, ginger','','rh']]},
+{k:'mk',t:['Sans alcool','Mocktails'],hh:1,i:[
+ ['Virgin Mojito','Virgin Mojito',3000,'Menthe, citron vert, eau pétillante','Mint, lime, sparkling water','vs','rh'],
+ ['Bissap Fizz','Bissap Fizz',2500,'Fleur d\'hibiscus, citron, bulles','Hibiscus, lemon, bubbles','vs','rh'],
+ ['Gingembre-Citron','Ginger-Lemon',2500,'Jus de gingembre frais','Fresh ginger juice','vse','rh']]},
+{k:'bi',t:['Bières & softs','Beers & softs'],i:[
+ ['Flag','Flag',1500,'','','','r'],['Gazelle','Gazelle',1500,'','','','r'],['Heineken','Heineken',2000,'','','','r'],
+ ['Coca-Cola / Fanta','Coca-Cola / Fanta',1000,'','','vs','r'],['Eau minérale','Mineral water',500,'','','vs','r'],['Jus pressé','Fresh juice',2500,'','','vs','r']]},
+{k:'sp',t:['Spiritueux & vins','Spirits & wines'],i:[
+ ['Whisky (verre)','Whisky (glass)',5000,'','','','r'],['Vodka (verre)','Vodka (glass)',4000,'','','','r'],['Rhum (verre)','Rum (glass)',3500,'','','','r'],
+ ['Bouteille de vin','Bottle of wine',18000,'','','','r'],['Bouteille de champagne','Bottle of champagne',55000,'','','','r']]}
+];
+const CONC=[
+ {d:17,m:12,n:'Doudou Ba',p:[10000,15000,25000],pack:20000,ics:['20261217T210000','20261217T233000']},
+ {d:20,m:12,n:'Orchestra Baobab',p:[10000,15000,25000],pack:20000,ics:['20261220T210000','20261220T233000']}
+];
+const MONTHS=[['déc.','Dec']];
+const FORM=[['Cocktail dînatoire','Cocktail reception',8500],['Buffet sénégalais','Senegalese buffet',10000],['Dîner assis','Seated dinner',15000]];
+
+/* ============ ÉTAT ============ */
+let LANG='fr',place=null,cart=[],pay='wave',cust='',note='',paid=false,split=1,filt='',demoHH=false;
+const t=(a,b)=>LANG==='fr'?a:b;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const f=n=>Math.round(n).toLocaleString('fr-FR').replace(/ | /g,' ')+' FCFA';
+const zn=z=>R.zones[z][0][LANG==='fr'?0:1];
+const lieu=()=>place?zn(place.z)+' · Table '+place.n:null;
+const hhOn=()=>{if(demoHH)return true;const d=new Date(),h=d.getHours()+d.getMinutes()/60;return h>=R.hh.from&&h<R.hh.to};
+const price=(it,cat)=>(cat.hh&&hhOn())?Math.round(it[2]*(1-R.hh.disc)/50)*50:it[2];
+(function(){const m=location.hash.match(/^#(salle|lounge|vip)-(\d{1,2})$/);if(m)place={z:m[1],n:+m[2]}})();
+const RP=()=>`<span class="rp">${t('à remplacer','to replace')}</span>`;
+
+/* ============ RENDU ============ */
+function render(){
+ const conc=CONC.map((c,k)=>`<div class="conc"><div class="dt"><div class="day"><b>${c.d}</b><small>${t('déc.','Dec')}</small></div><div><h3>${c.n}</h3><p>${t('Salle de spectacle · horaire à confirmer','Show room · time to be confirmed')}${RP()}</p></div></div>
+  <p style="margin-top:10px">${t('Billet','Ticket')} ${f(c.p[0])} ${t('en prévente','presale')} · ${f(c.p[1])} ${t('le jour J','on the day')} · VIP ${f(c.p[2])}${RP()}</p>
+  <div class="btns"><button class="btn red" data-act="pack" data-k="${k}">${t('Pack Concert','Concert Pack')} · ${f(c.pack)}</button><button class="btn" data-act="ticket" data-k="${k}">${t('Billet seul','Ticket only')}</button><a class="btn" target="_blank" rel="noopener" href="${gcal(c)}">${t('Ajouter à mon agenda','Add to calendar')}</a></div>
+  <p style="font-size:12px;color:var(--mut);margin-top:8px">${t('Pack : billet + un plat + un cocktail, payés en une fois','Pack: ticket + one dish + one cocktail, paid at once')}</p></div>`).join('');
+ const form=`<div class="form"><label>${t('Type d\'événement','Event type')}</label><select id="tEv"><option>${t('Mariage','Wedding')}</option><option>${t('Anniversaire','Birthday')}</option><option>${t('Baptême','Baptism')}</option><option>${t('Séminaire / entreprise','Corporate event')}</option><option>${t('Cocktail privé','Private cocktail')}</option></select>
+ <label>${t('Nombre d\'invités','Guests')} : <b id="tG">50</b></label><input type="range" id="tGr" min="20" max="400" step="10" value="50" style="padding:0">
+ <label>${t('Formule','Package')}</label><div class="opts" id="tF">${FORM.map((x,i)=>`<button data-act="tf" data-i="${i}" class="${i===1?'on':''}">${t(x[0],x[1])} · ${f(x[2])}/${t('pers.','pers.')}</button>`).join('')}</div>
+ <label>${t('Options','Options')}</label><div class="opts"><button id="tS" data-act="tx" data-x="s">${t('Sono & animation','Sound & entertainment')} +150 000</button><button id="tP" data-act="tx" data-x="p">${t('Privatisation de la salle','Room hire')} +300 000</button></div>
+ <label>${t('Date souhaitée','Preferred date')}</label><input type="date" id="tD">
+ <label>${t('Votre prénom','Your name')}</label><input id="tN" placeholder="Ex. Awa">
+ <div class="est"><small>${t('Estimation indicative','Indicative estimate')}${RP()}</small><b id="tE"></b><small>${t('Le restaurant confirme le devis définitif sur WhatsApp','The restaurant confirms the final quote on WhatsApp')}</small></div>
+ <a class="cta" id="tSend" target="_blank" rel="noopener">${t('Demander mon devis sur WhatsApp','Request my quote on WhatsApp')}</a></div>`;
+ const info=[[t('Adresse','Address'),R.adresse],[t('Soirées live','Live nights'),t('Lun–jeu · 19h30','Mon–Thu · 7:30pm')],[t('Entrée','Entry'),t('Gratuite avec consommation','Free with a drink')],[t('Restaurant','Restaurant'),t('Horaires à compléter','Hours to be added')],[t('Paiement','Payment'),'Wave · Orange Money']].map(a=>`<div><span>${a[0]}</span><b style="font-weight:500;text-align:right">${a[1]}</b></div>`).join('');
+ $('#app').innerHTML=`
+ <header class="hero"><div class="lang"><button data-act="lang" data-l="fr" class="${LANG==='fr'?'on':''}">FR</button><button data-act="lang" data-l="en" class="${LANG==='en'?'on':''}">EN</button></div>
+  <div class="wrap"><div class="logo"><small>${t('RESTAURANT · CABARET','RESTAURANT · CABARET')}</small><b>JUST<i>for</i>YOU</b><small>DAKAR · BAR LOUNGE · LIVE</small></div>${RP()}
+  <div class="tagl">${t('SAVEURS · MUSIQUE · NUIT','FLAVOURS · MUSIC · NIGHT')}</div>
+  <h1>${t('Bienvenue','Welcome')}</h1><p>${t('Commandez et payez depuis votre place, sans quitter le spectacle.','Order and pay from your seat, without leaving the show.')}</p>
+  <div class="orn">◆ ◆ ◆</div>
+  <div class="chip ${place?'':'warn'}" data-act="place" role="button" tabindex="0">◆ ${place?lieu():t('Choisir ma table','Choose my table')}</div></div></header>
+ <main class="wrap">
+  <div class="banner live"><div><b>${t('Ce soir : soirée live','Tonight: live music')}</b><span>${t('Lundi–jeudi · 19h30 · entrée gratuite avec consommation','Mon–Thu · 7:30pm · free entry with a drink')}</span></div></div>
+  <div class="banner hh"><div><b>Happy Hour ${R.hh.from}h–${R.hh.to}h</b><span>-${Math.round(R.hh.disc*100)} % ${t('sur les cocktails','on cocktails')}${RP()}</span></div><div class="cd" id="cd"></div></div>
+  <div class="grid">
+   <button class="tile big" data-go="menu"><div><strong>${t('Voir la carte & commander','Menu & order')}</strong><span>${t('Plats, cocktails, boissons','Dishes, cocktails, drinks')}</span></div><div style="font-size:28px">→</div></button>
+   <button class="tile" data-act="gift"><div class="ic">🎁</div><strong>${t('Offrir un verre','Send a drink')}</strong><span>${t('À une autre table, avec un petit mot','To another table, with a note')}</span></button>
+   <button class="tile" data-act="dedi"><div class="ic">🎤</div><strong>${t('Dédicace & anniversaire','Shout-out & birthday')}</strong><span>${t('Annoncé par l\'équipe pendant le show','Announced by the team during the show')}</span></button>
+   <button class="tile" data-go="concerts"><div class="ic">🎟</div><strong>${t('Concerts & packs','Concerts & packs')}</strong><span>${t('Billet + dîner + cocktail','Ticket + dinner + cocktail')}</span></button>
+   <button class="tile" data-go="traiteur"><div class="ic">🍽</div><strong>${t('Traiteur & événements','Catering & events')}</strong><span>${t('Devis en 30 secondes','Quote in 30 seconds')}</span></button>
+   <a class="tile" target="_blank" rel="noopener" href="https://wa.me/${R.whatsapp}?text=${encodeURIComponent(t('PROGRAMME : je veux recevoir les soirées et concerts.','PROGRAM: I want to receive the nights and concerts.'))}"><div class="ic">✆</div><strong>${t('Programme WhatsApp','WhatsApp program')}</strong><span>${t('Recevez les soirées de la semaine','Get this week\'s nights')}</span></a>
+   <button class="tile" data-go="infos"><div class="ic">◉</div><strong>${t('Infos pratiques','Info')}</strong><span>${t('Adresse, horaires, paiement','Address, hours, payment')}</span></button>
+  </div>
+  <section class="sec" id="concerts"><h2>${t('Concerts à venir','Upcoming concerts')}</h2><div class="sub">${t('Réservez votre soirée complète en un paiement','Book your whole night in one payment')}</div>${conc}</section>
+  <section class="sec" id="menu"><div class="orn">◆ ◆ ◆</div><h2 style="text-align:center">${t('La Carte','The Menu')}</h2><div class="sub" style="text-align:center">${t('Prix en FCFA · carte d\'exemple, à remplacer par celle du restaurant','Prices in FCFA · sample menu, to be replaced by the restaurant\'s')}</div>
+   <div class="fil" id="fil"></div><nav class="tabs" id="tabs"></nav><div id="catalog"></div></section>
+  <section class="sec" id="traiteur"><h2>${t('Traiteur & événements','Catering & events')}</h2><div class="sub">${t('Mariage, anniversaire, séminaire : estimez votre budget','Wedding, birthday, corporate: estimate your budget')}</div>${form}</section>
+  <section class="sec" id="infos"><h2>${t('Infos pratiques','Information')}</h2><div class="info" style="margin-top:12px">${info}</div></section>
+  <div class="demo"><b style="color:var(--gold2)">${t('Mode démo (à retirer en production)','Demo mode (remove in production)')}</b><br>${t('Pour montrer l\'happy hour à toute heure :','To show happy hour at any time:')}<label><input type="checkbox" id="dHH" ${demoHH?'checked':''}> ${t('Forcer l\'happy hour','Force happy hour')}</label>
+   <br><span>${t('Les éléments marqués « à remplacer » sont des exemples.','Items marked "to replace" are samples.')}</span></div>
+ </main>`;
+ renderCatalog();initTraiteur();tick();upd();
+}
+function renderCatalog(){
+ $('#fil').innerHTML=[['',t('Tout','All')],['v',t('Végétarien','Vegetarian')],['e',t('Épicé','Spicy')],['s',t('Sans alcool','Alcohol-free')]].map(a=>`<button data-act="fil" data-f="${a[0]}" class="${filt===a[0]?'on':''}">${a[1]}</button>`).join('');
+ const cats=MENU.map(c=>({c,items:c.i.filter(i=>!filt||i[5].includes(filt))})).filter(x=>x.items.length);
+ $('#tabs').innerHTML=cats.map((x,j)=>`<button data-tab="${x.c.k}" class="${j?'':'on'}">${t(x.c.t[0],x.c.t[1])}</button>`).join('');
+ $('#catalog').innerHTML=cats.map(({c,items})=>`<section class="cat" data-c="${c.k}"><h3>${t(c.t[0],c.t[1])}</h3>${c.hh&&hhOn()?`<div class="note" style="color:#ffb3bf">Happy Hour -${Math.round(R.hh.disc*100)} %</div>`:''}${items.map(i=>{const p=price(i,c),h=p!==i[2],j=MENU.indexOf(c)+'.'+c.i.indexOf(i);return `<div class="it"><div class="l"><b>${t(i[0],i[1])}</b>${i[6].includes('r')?RP():''}${h?'<span class="hhb">HAPPY</span>':''}${i[3]?`<p>${t(i[3],i[4])}</p>`:''}<div class="pr">${h?`<s>${f(i[2])}</s>`:''}${f(p)}</div></div><button class="add" aria-label="+" data-add="${j}">+</button></div>`}).join('')}</section>`).join('')+'<div style="height:24px"></div>';
+}
+function gcal(c){return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Concert '+c.n+' · Just For You')+'&dates='+c.ics[0]+'/'+c.ics[1]+'&location='+encodeURIComponent(R.adresse)}
+
+/* ============ DÉCOMPTE HAPPY HOUR ============ */
+function tick(){
+ const el=$('#cd');if(!el)return;
+ const n=new Date();let s=new Date(n);const on=hhOn();
+ if(demoHH){el.textContent='● '+t('EN COURS','NOW');return}
+ if(on){s.setHours(R.hh.to,0,0,0)}else{s.setHours(R.hh.from,0,0,0);if(s<=n)s.setDate(s.getDate()+1)}
+ const d=Math.max(0,Math.floor((s-n)/1000)),p=x=>String(x).padStart(2,'0');
+ el.textContent=(on?t('Fin dans ','Ends in '):t('Dans ','In '))+p(Math.floor(d/3600))+':'+p(Math.floor(d%3600/60))+':'+p(d%60);
+}
+setInterval(tick,1000);
+
+/* ============ PANIER ============ */
+function toast(x){const e=$('#toast');e.textContent=x;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1600)}
+const total=()=>cart.reduce((a,l)=>a+l.price*l.q,0),qty=()=>cart.reduce((a,l)=>a+l.q,0);
+function upd(){$('#bar').style.display=qty()?'block':'none';$('#barQty').textContent=qty();$('#barLbl').textContent=t('Voir mon panier','View my order');$('#barTot').textContent=f(total())}
+function push(name,p,opt,extra){const k=cart.find(l=>l.name===name&&l.opt===opt&&!extra);if(k)k.q++;else cart.push(Object.assign({name,price:p,opt,q:1},extra||{}));toast(t('Ajouté · ','Added · ')+name);upd()}
+function open(html){$('#sheet').innerHTML=html;$('#ov').classList.add('on')}
+function close(){$('#ov').classList.remove('on')}
+function addItem(j){
+ const [a,b]=j.split('.').map(Number),c=MENU[a],i=c.i[b],p=price(i,c),nm=t(i[0],i[1]);
+ if(i[6].includes('a')){let s=0;const draw=()=>{open(`<button class="x" data-act="close">×</button><h3>${nm}</h3><div style="color:var(--gold2)">${f(p)}</div><div class="lbl">${t('Accompagnement','Side')}</div><div class="opts">${SIDES.map((o,k)=>`<button data-s="${k}" class="${k===s?'on':''}">${t(o[0],o[1])}</button>`).join('')}</div><button class="cta" id="okS">${t('Ajouter','Add')}</button>`);$$('[data-s]').forEach(x=>x.onclick=()=>{s=+x.dataset.s;draw()});$('#okS').onclick=()=>{push(nm,p,t(SIDES[s][0],SIDES[s][1]));close()}};draw()}
+ else push(nm,p,'');
+}
+/* choisir la place */
+function placeSheet(after){
+ let z=place?place.z:'salle';
+ const draw=()=>{open(`<button class="x" data-act="close">×</button><h3>${t('Votre place','Your seat')}</h3><p class="help">${t('En scannant le QR de la table, ceci se remplit tout seul.','Scanning the table QR fills this in automatically.')}</p>
+ <div class="opts" style="margin-top:12px">${Object.keys(R.zones).map(k=>`<button data-z="${k}" class="${k===z?'on':''}">${zn(k)}</button>`).join('')}</div>
+ <div class="tblgrid">${Array.from({length:R.zones[z][1]},(_,i)=>`<button data-n="${i+1}">${i+1}</button>`).join('')}</div>`);
+ $$('[data-z]').forEach(b=>b.onclick=()=>{z=b.dataset.z;draw()});
+ $$('[data-n]').forEach(b=>b.onclick=()=>{place={z,n:+b.dataset.n};render();close();if(after)after()})};draw();
+}
+/* offrir un verre */
+function giftSheet(){
+ if(!place)return placeSheet(giftSheet);
+ const drinks=[];MENU.filter(c=>['co','mk','bi'].includes(c.k)).forEach(c=>c.i.forEach(i=>drinks.push({n:t(i[0],i[1]),p:price(i,c)})));
+ let z='salle',n=1;
+ open(`<button class="x" data-act="close">×</button><h3>🎁 ${t('Offrir un verre','Send a drink')}</h3><p class="help">${t('Le serveur l\'apporte à l\'autre table avec votre message.','The waiter brings it to the other table with your note.')}</p>
+ <div class="lbl">${t('À quelle table ?','Which table?')}</div><div style="display:grid;grid-template-columns:2fr 1fr;gap:8px"><select id="gz">${Object.keys(R.zones).map(k=>`<option value="${k}">${zn(k)}</option>`).join('')}</select><input id="gn" type="number" min="1" value="1"></div>
+ <div class="lbl">${t('Quel verre ?','Which drink?')}</div><select id="gd">${drinks.map((d,i)=>`<option value="${i}">${d.n} · ${f(d.p)}</option>`).join('')}</select>
+ <div class="lbl">${t('Votre message','Your note')}</div><textarea id="gm" rows="2" placeholder="${t('Ex. Bonne soirée de la part de la table 4 !','E.g. Cheers from table 4!')}"></textarea>
+ <button class="cta" id="gok">${t('Ajouter au panier','Add to order')}</button>`);
+ $('#gok').onclick=()=>{const d=drinks[+$('#gd').value],dest=zn($('#gz').value)+' · Table '+$('#gn').value,m=$('#gm').value.trim();
+  push(d.n,d.p,'🎁 '+t('Offert à ','For ')+dest+(m?' — « '+m+' »':''),{gift:{to:dest,msg:m}});close()};
+}
+/* dédicace & anniversaire */
+function dediSheet(){
+ if(!place)return placeSheet(dediSheet);
+ open(`<button class="x" data-act="close">×</button><h3>🎤 ${t('Dédicace & anniversaire','Shout-out & birthday')}</h3>
+ <div class="lbl">🎂 ${t('C\'est un anniversaire (gratuit)','It\'s a birthday (free)')}</div><input id="bn" placeholder="${t('Prénom de la personne fêtée','Birthday person\'s name')}">
+ <button class="cta ghost" id="bok" style="margin-top:10px">${t('Prévenir l\'équipe','Tell the team')}</button>
+ <div class="lbl">🎤 ${t('Dédicace pendant le concert','Shout-out during the show')} · ${f(R.dedicace)}</div>
+ <input id="dt" placeholder="${t('Chanson ou artiste (facultatif)','Song or artist (optional)')}" style="margin-bottom:8px"><textarea id="dm" rows="2" placeholder="${t('Votre message à annoncer','Your message to announce')}"></textarea>
+ <button class="cta" id="dok">${t('Ajouter la dédicace','Add the shout-out')}</button>`);
+ $('#bok').onclick=()=>{const v=$('#bn').value.trim();if(!v)return toast(t('Indiquez un prénom','Enter a name'));push('🎂 '+t('Anniversaire de ','Birthday of ')+v,0,'',{svc:1});close()};
+ $('#dok').onclick=()=>{const m=$('#dm').value.trim();if(!m)return toast(t('Écrivez votre message','Write your message'));const s=$('#dt').value.trim();push('🎤 '+t('Dédicace','Shout-out'),R.dedicace,(s?s+' — ':'')+'« '+m+' »',{svc:1});close()};
+}
+/* traiteur */
+let tf=1,tS=0,tP=0;
+function initTraiteur(){
+ const upT=()=>{const g=+$('#tGr').value;$('#tG').textContent=g;const e=g*FORM[tf][2]+tS*150000+tP*300000;$('#tE').textContent=t('à partir de ','from ')+f(e);
+  const ev=$('#tEv').value,d=$('#tD').value||'—',nm=$('#tN').value||'—';
+  const msg=`*${t('DEMANDE DE DEVIS','QUOTE REQUEST')} — ${R.nom}*\n${t('Événement','Event')} : ${ev}\n${t('Invités','Guests')} : ${g}\n${t('Formule','Package')} : ${FORM[tf][0]}\n${t('Sono & animation','Sound')} : ${tS?'oui':'non'}\n${t('Privatisation','Room hire')} : ${tP?'oui':'non'}\n${t('Date','Date')} : ${d}\n${t('Estimation','Estimate')} : ${f(e)}\n${t('Nom','Name')} : ${nm}`;
+  $('#tSend').href='https://wa.me/'+R.whatsapp+'?text='+encodeURIComponent(msg)};
+ ['tGr','tEv','tD','tN'].forEach(i=>$('#'+i).oninput=upT);
+ window.upT=upT;
+ $('#tS').classList.toggle('on',!!tS);$('#tP').classList.toggle('on',!!tP);upT();
+}
+
+/* ============ PANIER / PAIEMENT ============ */
+function cartSheet(){
+ const nm=pay==='wave'?'Wave':'Orange Money',num=pay==='wave'?R.wave:R.om,T=total(),per=Math.ceil(T/split/5)*5;
+ open(`<button class="x" data-act="close">×</button><h3>${t('Ma commande','My order')}</h3>
+ ${cart.map((l,i)=>`<div class="ln"><div class="n">${l.name}${l.opt?`<small>${l.opt}</small>`:''}<small style="color:var(--gold2)">${f(l.price*l.q)}</small></div><div class="q"><button data-m="${i}">−</button><span>${l.q}</span><button data-p="${i}">+</button></div></div>`).join('')||`<p style="color:var(--mut);padding:20px 0">${t('Votre panier est vide.','Your order is empty.')}</p>`}
+ <div class="tot"><span>Total</span><b>${f(T)}</b></div>
+ <div class="lbl">${t('Votre place','Your seat')}</div><button class="opts" data-act="place2" style="width:100%"><span style="border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:8px 14px;font-size:13px">${place?lieu()+' · '+t('modifier','change'):t('Choisir ma table','Choose my table')}</span></button>
+ <div class="lbl">${t('Votre prénom','Your name')}</div><input id="cust" value="${cust}" placeholder="Ex. Awa">
+ <div class="lbl">${t('Une précision ? (allergie, cuisson…)','Anything to add? (allergy, cooking…)')}</div><textarea id="note" rows="2">${note}</textarea>
+ <div class="lbl">${t('Partager l\'addition','Split the bill')}</div>
+ <div class="split"><div class="opts">${[1,2,3,4,5,6,8].map(k=>`<button data-sp="${k}" class="${k===split?'on':''}">${k===1?t('Seul','Solo'):k+' '+t('pers.','people')}</button>`).join('')}</div>
+  ${split>1?`<div class="per">${t('Chacun envoie','Each person sends')} <b>${f(per)}</b> ${t('par','via')} ${nm}</div>`:''}</div>
+ <div class="lbl">${t('Paiement','Payment')}</div>
+ <div class="pay"><button data-pay="wave" class="${pay==='wave'?'on':''}">Wave</button><button data-pay="om" class="${pay==='om'?'on':''}">Orange Money</button></div>
+ <div class="paybox">${split>1?t('Chaque personne envoie sa part','Each person sends their share'):t('Envoyez','Send')} <b>${f(split>1?per:T)}</b> ${t('au numéro','to the')} ${nm} ${t('de','number of')} ${R.nom} :<div class="num">${num}</div>
+  <button class="opts" data-act="copy" data-n="${num}"><span style="border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12px;color:var(--mut)">${t('Copier le numéro','Copy number')}</span></button>
+  <ol><li>${t('Ouvrez '+nm+' et envoyez le montant.','Open '+nm+' and send the amount.')}</li><li>${t('Cochez la case ci-dessous.','Tick the box below.')}</li><li>${t('Envoyez la commande : elle arrive au bar par WhatsApp.','Send the order: it reaches the bar on WhatsApp.')}</li></ol></div>
+ <label class="chk"><input type="checkbox" id="paid" ${paid?'checked':''}><span>${split>1?t('Tout le monde a envoyé sa part','Everyone has sent their share'):t('J\'ai effectué le paiement de ','I have paid ')+f(T)}</span></label>
+ <a class="cta off" id="send" target="_blank" rel="noopener">${t('Envoyer ma commande sur WhatsApp','Send my order on WhatsApp')}</a>`);
+ const send=$('#send');
+ const refresh=()=>{cust=$('#cust').value;note=$('#note').value;paid=$('#paid').checked;
+  const ok=cart.length&&place&&paid;send.classList.toggle('off',!ok);
+  const L=cart.map(l=>{if(l.gift)return `🎁 ${l.q} × ${l.name} — ${t('OFFERT à ','GIFT for ')}${l.gift.to}${l.gift.msg?' : « '+l.gift.msg+' »':''} (${t('de la part de','from')} ${cust||lieu()||'?'})`;
+   return `• ${l.q} × ${l.name}${l.opt?' ('+l.opt+')':''}${l.price?' — '+f(l.price*l.q):''}`}).join('\n');
+  const msg=`*${t('NOUVELLE COMMANDE','NEW ORDER')} — ${R.nom}*\n${t('Place','Seat')} : ${lieu()||'?'}\n${t('Client','Guest')} : ${cust||'—'}\n\n${L}\n\n*TOTAL : ${f(T)}*\n${t('Paiement','Payment')} : ${nm} (${t('déclaré payé','declared paid')})${split>1?'\n'+t('Addition partagée à ','Bill split between ')+split+' : '+f(per)+'/'+t('pers.','person'):''}${note?'\n'+t('Précision','Note')+' : '+note:''}`;
+  send.href='https://wa.me/'+R.whatsapp+'?text='+encodeURIComponent(msg)};
+ $$('#sheet input,#sheet textarea').forEach(x=>x.oninput=refresh);refresh();
+ $$('[data-sp]').forEach(b=>b.onclick=()=>{cust=$('#cust').value;note=$('#note').value;split=+b.dataset.sp;cartSheet()});
+ $$('[data-pay]').forEach(b=>b.onclick=()=>{cust=$('#cust').value;note=$('#note').value;pay=b.dataset.pay;cartSheet()});
+ $$('[data-m]').forEach(b=>b.onclick=()=>{const l=cart[b.dataset.m];if(--l.q<=0)cart.splice(b.dataset.m,1);upd();cartSheet()});
+ $$('[data-p]').forEach(b=>b.onclick=()=>{cart[b.dataset.p].q++;upd();cartSheet()});
+ send.onclick=()=>{setTimeout(()=>{cart=[];paid=false;split=1;upd();$('#sheet').innerHTML=`<div class="done"><div class="ok">✓</div><h3>${t('Commande envoyée','Order sent')}</h3><p style="color:var(--mut);margin-top:8px">${t('Elle arrive au bar. Merci et belle soirée chez '+R.nom+' !','It is on its way to the bar. Thank you and enjoy the night at '+R.nom+'!')}</p>
+  <div class="review"><b style="color:var(--gold2)">⭐ ${t('Un shot offert','A free shot')}</b><br>${t('Laissez-nous un avis Google et montrez votre écran au serveur : un shot vous est offert.','Leave us a Google review and show your screen to the waiter: a shot is on us.')}${RP()}<br><a class="btn fill" style="display:inline-block;margin-top:10px" target="_blank" rel="noopener" href="${R.avis}">${t('Laisser un avis','Leave a review')}</a></div>
+  <button class="cta ghost" data-act="close">${t('Fermer','Close')}</button></div>`},400)};
+}
+$('#barBtn').onclick=cartSheet;
+
+/* ============ ÉVÉNEMENTS ============ */
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){const x=$('#'+g.dataset.go);x&&x.scrollIntoView({behavior:'smooth'});return}
+ const tb=e.target.closest('[data-tab]');if(tb){$$('#tabs button').forEach(b=>b.classList.toggle('on',b===tb));const x=$(`.cat[data-c="${tb.dataset.tab}"]`);x&&x.scrollIntoView({behavior:'smooth'});return}
+ const ad=e.target.closest('[data-add]');if(ad){addItem(ad.dataset.add);return}
+ const a=e.target.closest('[data-act]');if(!a)return;const d=a.dataset;
+ switch(d.act){
+  case 'lang':LANG=d.l;document.documentElement.lang=LANG;render();break;
+  case 'place':placeSheet();break;
+  case 'place2':placeSheet(cartSheet);break;
+  case 'gift':giftSheet();break;
+  case 'dedi':dediSheet();break;
+  case 'fil':filt=d.f;renderCatalog();break;
+  case 'close':close();break;
+  case 'pack':{const c=CONC[d.k];push('🎟 Pack Concert — '+c.n+' ('+c.d+' '+t('déc.','Dec')+')',c.pack,t('Billet + plat + cocktail','Ticket + dish + cocktail'));break}
+  case 'ticket':{const c=CONC[d.k];push('🎟 '+t('Billet','Ticket')+' — '+c.n+' ('+c.d+' '+t('déc.','Dec')+')',c.p[0],t('Prévente','Presale'));break}
+  case 'tf':tf=+d.i;$$('#tF button').forEach((b,i)=>b.classList.toggle('on',i===tf));window.upT();break;
+  case 'tx':if(d.x==='s'){tS=1-tS;$('#tS').classList.toggle('on',!!tS)}else{tP=1-tP;$('#tP').classList.toggle('on',!!tP)}window.upT();break;
+  case 'copy':try{navigator.clipboard.writeText(d.n.replace(/\s/g,'')).then(()=>toast(t('Numéro copié','Number copied')),()=>toast(d.n))}catch(x){toast(d.n)}break;
+ }
+});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.addEventListener('change',e=>{if(e.target.id==='dHH'){demoHH=e.target.checked;render();tick()}});
+
+/* ============ PAGE QR (#qr) ============ */
+if(location.hash==='#qr'){
+ $('#app').style.display='none';$('#bar').style.display='none';$('#qrpage').style.display='block';
+ const base=location.href.split('#')[0].split('?')[0];
+ Object.keys(R.zones).forEach(z=>{for(let i=1;i<=R.zones[z][1];i++){const d=document.createElement('div');d.className='qc';d.innerHTML='<div></div>'+R.zones[z][0][0]+' · Table '+i;$('#qrs').appendChild(d);try{new QRCode(d.firstChild,{text:base+'#'+z+'-'+i,width:120,height:120})}catch(x){}}});
+}else render();
+</script>
+</body>
+</html>
